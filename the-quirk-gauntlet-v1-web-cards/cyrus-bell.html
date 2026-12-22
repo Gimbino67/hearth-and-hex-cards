@@ -7,840 +7,456 @@
 <title>Cyrus Bell — The Quirk Gauntlet | Hearth &amp; Hex</title>
 <style>
   :root {
-    --bg: #f4ecdc;
-    --surface: #fffaf0;
-    --surface-2: #efe3cc;
-    --ink: #1f1a14;
-    --muted: #4f463a;
-    --line: #b9a684;
-    --accent: #6b3a12;
-    --accent-ink: #ffffff;
-    --private-bg: #f7e9d3;
-    --private-line: #8a4b12;
-    --focus: #0b57d0;
-    --ok: #1f5f2e;
+    --bg: #faf8f5; --card: #ffffff; --ink: #1b1a18; --muted: #554f46; --border: #cfc7b8;
+    --accent: #1d4e89; --accent-ink: #ffffff; --chip-bg: #eef3f9; --chip-ink: #163b66; --focus: #b35c00;
+    --private-bg: #fbf4e6; --private-border: #b98a3c;
   }
-  html[data-theme="dark"] {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-2: #1f2731;
-    --ink: #f5f8fc;
-    --muted: #c9d3df;
-    --line: #6e7c8c;
-    --accent: #ffc857;
-    --accent-ink: #0d1117;
-    --private-bg: #1d2430;
-    --private-line: #ffc857;
-    --focus: #ffd166;
-    --ok: #8fe3a1;
+  [data-theme="dark"] {
+    --bg: #141413; --card: #1f1e1c; --ink: #f2efe9; --muted: #bdb5a9; --border: #4a453d;
+    --accent: #7fb2ff; --accent-ink: #0f1722; --chip-bg: #233042; --chip-ink: #d9e8ff; --focus: #ffb347;
+    --private-bg: #2a2418; --private-border: #c79a4a;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px; line-height: 1.5;
   }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem 3rem; }
-  .search-feedback { margin: 0.45rem 0 0; font-size: 0.92rem; color: var(--muted); min-height: 1.3em; }
-  .sr-only {
-    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
+  main { max-width: 680px; margin: 0 auto; }
   .skip-link {
-    position: absolute; left: 0.5rem; top: -4rem; z-index: 10;
-    background: var(--accent); color: var(--accent-ink);
-    padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 700;
-    min-height: 44px;
+    position: absolute; left: -9999px; top: 8px; background: var(--accent); color: var(--accent-ink);
+    padding: 10px 12px; border-radius: 6px; text-decoration: none; min-height: 44px;
   }
-  .skip-link:focus { top: 0.5rem; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-  a { color: var(--accent); text-underline-offset: 0.15em; }
-
-  header.card-head {
-    border-bottom: 3px solid var(--line);
-    padding: 1.25rem 0 1rem;
-    display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-start; justify-content: space-between;
+  .skip-link:focus { left: 16px; z-index: 100; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 1.7rem; line-height: 1.2; }
+  .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 0.98rem; }
+  .back-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 0.95rem; }
+  .topline { margin: 0 0 10px; }
+  button {
+    font: inherit; cursor: pointer; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--card); color: var(--ink); padding: 9px 13px; min-height: 44px; min-width: 44px;
   }
-  .eyebrow { margin: 0; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  h1 { margin: 0.1rem 0 0.25rem; font-size: 2rem; line-height: 1.15; font-family: Georgia, "Times New Roman", serif; }
-  .meta { margin: 0; color: var(--muted); }
-  h2 { font-size: 1.45rem; margin: 0 0 0.6rem; line-height: 1.25; font-family: Georgia, "Times New Roman", serif; }
-  h3 { font-size: 1.15rem; margin: 1rem 0 0.3rem; line-height: 1.3; }
-  p { margin: 0.4rem 0; }
-
-  button, .btn {
-    font: inherit; font-weight: 600;
-    min-height: 44px; min-width: 44px;
-    padding: 0.5rem 0.9rem;
-    border: 2px solid var(--accent); border-radius: 0.6rem;
-    background: var(--surface); color: var(--accent);
-    cursor: pointer;
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 2px;
   }
-  button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-
-  .search-box {
-    margin: 1rem 0 0.5rem; padding: 0.9rem 1rem;
-    background: var(--surface); border: 2px solid var(--line); border-radius: 0.8rem;
+  section, details.drawer { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  h2 { margin: 0 0 10px; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  h3.sub { margin: 14px 0 6px; font-size: 1rem; }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 700; margin-bottom: 8px; font-size: 0.98rem; padding: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; min-height: 44px;
+    border: 1px solid var(--border); border-radius: 999px; cursor: pointer; background: var(--bg);
   }
-  label.field-label, .search-box label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
-  .search-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-  input[type="search"], input[type="text"], textarea {
-    font: inherit; color: var(--ink); background: var(--bg);
-    border: 2px solid var(--line); border-radius: 0.5rem;
-    padding: 0.55rem 0.7rem; min-height: 44px;
+  .pill:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .pill input { margin: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+  .pill:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .trait-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .chip { background: var(--chip-bg); color: var(--chip-ink); padding: 6px 11px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; }
+  .roll-rule { margin: 0 0 14px; font-size: 0.95rem; color: var(--muted); }
+  .item-list { list-style: none; padding: 0; margin: 4px 0 10px; }
+  .item-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .item-list li:last-child { border-bottom: 0; }
+  .tag { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+  .item-note { margin: 4px 0 8px; font-size: 0.95rem; color: var(--muted); }
+  .add-row { display: flex; gap: 8px; margin-top: 8px; }
+  .add-row input, input[type="text"] {
+    flex: 1; min-width: 0; padding: 9px 11px; font-size: 1rem; min-height: 44px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink);
   }
-  input[type="search"] { flex: 1 1 12rem; min-width: 0; }
-  input[type="text"], textarea { width: 100%; }
-  textarea { min-height: 9rem; resize: vertical; }
-
-  nav.jumps { margin: 0.75rem 0 0.25rem; }
-  nav.jumps h2 { font-size: 1.05rem; margin-bottom: 0.4rem; font-family: inherit; }
-  nav.jumps ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  nav.jumps a {
-    display: inline-flex; align-items: center; min-height: 44px;
-    padding: 0.4rem 0.85rem; border: 2px solid var(--line); border-radius: 999px;
-    background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600;
+  ul.clean { margin: 6px 0 0; padding-left: 20px; }
+  ul.clean li { margin-bottom: 6px; }
+  details.drawer summary {
+    cursor: pointer; font-weight: 700; font-size: 1.05rem; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; min-height: 44px;
   }
-  nav.jumps a:hover { border-color: var(--accent); }
-  .back-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; margin: 0.6rem 0 0; }
-
-  section.card-sec {
-    margin: 1.25rem 0; padding: 1rem 1.1rem 1.1rem;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem;
-    scroll-margin-top: 0.75rem;
+  details.drawer summary::-webkit-details-marker { display: none; }
+  details.drawer summary::after { content: "\25B8"; font-size: 1.1rem; color: var(--muted); }
+  details.drawer[open] summary::after { content: "\25BE"; }
+  .drawer-body { margin-top: 8px; }
+  .hint { margin: 0 0 10px; color: var(--muted); font-size: 0.93rem; }
+  .room { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: var(--bg); }
+  .room-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .room-where { font-size: 0.9rem; color: var(--muted); }
+  .room p { margin: 8px 0 0; }
+  .room.is-fogged .room-name { color: var(--muted); }
+  .rooms { list-style: none; padding: 0; margin: 0; }
+  textarea {
+    width: 100%; min-height: 110px; padding: 10px; font: inherit;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink);
   }
-  section.card-sec h2 { border-bottom: 2px solid var(--surface-2); padding-bottom: 0.35rem; }
-
-  dl.glance, dl.traits { margin: 0; }
-  dl.glance > div, dl.traits > div { display: grid; grid-template-columns: minmax(7rem, 10rem) 1fr; gap: 0.25rem 1rem; padding: 0.45rem 0; border-bottom: 1px dashed var(--line); }
-  dl.glance > div:last-child, dl.traits > div:last-child { border-bottom: 0; }
-  dt { font-weight: 700; color: var(--muted); }
-  dd { margin: 0; }
-  dl ul, dd ul { margin: 0; padding-left: 1.2rem; }
-  @media (max-width: 26rem) {
-    dl.glance > div, dl.traits > div { grid-template-columns: 1fr; }
-  }
-
-  fieldset { border: 2px solid var(--line); border-radius: 0.7rem; padding: 0.6rem 0.8rem 0.8rem; margin: 0.6rem 0 0.9rem; }
-  legend { font-weight: 700; padding: 0 0.35rem; }
-  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .choice, .check {
-    display: inline-flex; align-items: center; gap: 0.55rem;
-    min-height: 48px; padding: 0.45rem 0.85rem;
-    border: 2px solid var(--line); border-radius: 0.6rem; background: var(--bg);
-    cursor: pointer;
-  }
-  .choice:has(input:checked), .check:has(input:checked) { border-color: var(--accent); background: var(--surface-2); font-weight: 700; }
-  .choice input, .check input { width: 1.35rem; height: 1.35rem; accent-color: var(--accent); margin: 0; flex: none; }
-  .item-list { list-style: none; padding: 0; margin: 0; }
-  .item-list li { margin: 0.5rem 0; }
-  .check { display: flex; width: 100%; }
-  .hint { color: var(--muted); font-size: 0.98rem; }
-
-  ul.leads { padding-left: 1.3rem; margin: 0.3rem 0; }
-  ul.leads li { margin: 0.3rem 0; }
-
-  .private { background: var(--private-bg); border: 2px solid var(--private-line); }
-  .private .tag { display: inline-block; font-weight: 700; color: var(--accent); border: 2px solid var(--private-line); border-radius: 999px; padding: 0.1rem 0.7rem; margin-bottom: 0.4rem; }
-  .private-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
-  .private-head h2 { margin-bottom: 0; border-bottom: 0; }
-  [hidden] { display: none !important; }
-
-  .map-intro { margin-bottom: 0.5rem; }
-  ol.cavern-map { list-style: none; padding: 0; margin: 0.5rem 0; }
-  ol.cavern-map > li {
-    border: 2px solid var(--line); border-radius: 0.7rem; padding: 0.7rem 0.9rem; margin: 0.6rem 0;
-    background: var(--bg);
-  }
-  ol.cavern-map > li.is-fogged { border-style: dashed; }
-  .room-name { margin: 0 0 0.25rem; font-size: 1.08rem; }
-  .room-where { color: var(--muted); font-weight: 400; }
-  .fog-label { font-style: italic; color: var(--muted); margin: 0 0 0.45rem; }
-  .map-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
-  .room-detail:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
-
-  .tool-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
-  .handoff { margin-top: 1rem; padding-top: 0.8rem; border-top: 2px dashed var(--line); }
-  .handoff h3 { margin-top: 0; }
-  #summary-preview { margin-top: 0.6rem; }
-  #summary-preview textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; min-height: 12rem; }
-  .copy-feedback { color: var(--ok); font-weight: 700; }
-
-  /* Landing page */
-  ul.char-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; }
-  li.char-card {
-    background: var(--surface); border: 2px solid var(--line); border-radius: 0.9rem; padding: 1rem 1.1rem;
-  }
-  li.char-card h3 { margin: 0 0 0.2rem; font-size: 1.35rem; font-family: Georgia, "Times New Roman", serif; }
-  li.char-card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
-  li.char-card .role { margin: 0; color: var(--muted); font-weight: 700; }
-  .tip { padding: 0.8rem 1rem; border-left: 5px solid var(--accent); background: var(--surface); border-radius: 0.4rem; }
-
-  footer.card-foot { margin-top: 1.5rem; color: var(--muted); font-size: 0.98rem; text-align: center; }
+  label.field-label { display: block; font-weight: 600; margin: 8px 0 6px; }
+  .private-note { background: var(--private-bg); border: 1px solid var(--private-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+  .private-note h3 { margin: 0 0 4px; font-size: 1rem; }
+  .private-note p { margin: 4px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .sr-status { font-size: 0.92rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .char-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .char-card { border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+  .char-card a { display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 10px 14px; color: var(--ink); text-decoration: none; border-radius: 10px; }
+  .char-card a:hover .char-name, .char-card a:focus-visible .char-name { text-decoration: underline; }
+  .char-name { font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+  .char-role { color: var(--muted); font-size: 0.95rem; }
+  footer { max-width: 680px; margin: 8px auto 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+  @media (max-width: 380px) { body { padding: 10px; } }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to character card</a>
-<div class="wrap">
-
-<header class="card-head">
-  <div>
-    <p class="eyebrow">Hearth &amp; Hex · The Quirk Gauntlet</p>
-    <h1>Cyrus Bell</h1>
-    <p class="meta"><span>Pronouns: he/him</span> · <span>Archetype: Fighter, Salvage diver and dock rigger</span></p>
-  </div>
-  <button type="button" id="theme-toggle" aria-pressed="false">High contrast dark mode</button>
-</header>
-<p><a class="back-link" href="index.html">← All characters</a></p>
-
-<div class="search-box" role="search">
-  <label for="card-search">Find on card (stat, gear, room, name)</label>
-  <div class="search-row">
-    <input type="search" id="card-search" autocomplete="off" enterkeyhint="search" aria-describedby="search-hint">
-    <button type="button" id="search-go" class="btn">Search</button>
-    <button type="button" id="search-clear">Clear</button>
-  </div>
-  <p id="search-hint" class="hint">Type a word, such as gear, room or a name. Matching parts of the card stay visible. Press Enter or Search to jump to the first match.</p>
-  <p id="search-status" role="status" aria-live="polite" class="search-feedback"></p>
-</div>
-
-<nav class="jumps" aria-label="Jump to section">
-  <h2 id="jump-label">Jump to section</h2>
-  <ul aria-labelledby="jump-label">
-    <li><a href="#glance">At a Glance</a></li>
-    <li><a href="#status">Status &amp; Renown</a></li>
-    <li><a href="#traits">Traits &amp; Rolls</a></li>
-    <li><a href="#gear">Gear</a></li>
-    <li><a href="#goal">Goal &amp; First Move</a></li>
-    <li><a href="#leads">Leads</a></li>
-    <li><a href="#know">What You Know</a></li>
-    <li><a href="#map">Museum Map</a></li>
-    <li><a href="#private">Private Note</a></li>
-    <li><a href="#backstory">Backstory &amp; Tonight</a></li>
-    <li><a href="#notes">My Notes</a></li>
-  </ul>
-</nav>
-
-<main id="main" tabindex="-1">
-
-  <section class="card-sec" id="glance" aria-labelledby="glance-h" data-search-scope>
-    <h2 id="glance-h">At a Glance</h2>
-    <dl class="glance">
-      <div data-search-item><dt>Traits</dt><dd>Strong back +2; Bold +1; Steady hands +1; anything else +0</dd></div>
-      <div data-search-item><dt>Status</dt><dd><span id="glance-status">Fine</span></dd></div>
-      <div data-search-item><dt>Renown</dt><dd><span id="glance-tracker">none yet</span></dd></div>
-      <div data-search-item><dt>Signature items</dt><dd><ul>
-        <li>a short iron pry bar</li>
-        <li>a coil of hemp rope and a pair of heavy gloves</li>
-      </ul></dd></div>
-      <div data-search-item><dt>Earned this quest</dt><dd><span id="glance-earned">nothing yet</span></dd></div>
-      <div data-search-item><dt>Leads</dt><dd>your salvage crew on the riverfront; the Armory of Antiquities.</dd></div>
-    </dl>
-  </section>
-
-  <section class="card-sec" id="status" aria-labelledby="status-h" data-search-scope>
-    <h2 id="status-h">Status &amp; Renown</h2>
-    <fieldset data-search-item>
-      <legend>Status (Fine → Winded → Hurt → Knocked down; host tracks)</legend>
-      <div class="choices">
-        <label class="choice"><input type="radio" name="status" value="Fine" checked> Fine</label>
-        <label class="choice"><input type="radio" name="status" value="Winded"> Winded</label>
-        <label class="choice"><input type="radio" name="status" value="Hurt"> Hurt</label>
-        <label class="choice"><input type="radio" name="status" value="Knocked down"> Knocked down</label>
+<a class="skip-link" href="#main-card">Skip to character card</a>
+<main id="main-card">
+  <header>
+    <div>
+      <h1>Cyrus Bell</h1>
+      <p class="subtitle">Salvage diver and dock rigger (he/him) · The Quirk Gauntlet</p>
+    </div>
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+  </header>
+  <p class="topline"><a class="back-link" href="./index.html">&larr; All characters</a></p>
+  <section aria-labelledby="play-heading">
+    <h2 id="play-heading">Play</h2>
+    <fieldset>
+      <legend>Status</legend>
+      <div class="pills" role="radiogroup" aria-label="Character status">
+        <label class="pill"><input type="radio" name="status" value="Fine" checked> Fine</label>
+        <label class="pill"><input type="radio" name="status" value="Winded"> Winded</label>
+        <label class="pill"><input type="radio" name="status" value="Hurt"> Hurt</label>
+        <label class="pill"><input type="radio" name="status" value="Knocked down"> Knocked down</label>
       </div>
     </fieldset>
-    <fieldset data-search-item>
-      <legend>Renown</legend>
-      <div class="choices">
-        <label class="choice"><input type="radio" name="tracker" value="none yet" checked> None yet</label>
-      </div>
-    </fieldset>
-  </section>
-
-  <section class="card-sec" id="traits" aria-labelledby="traits-h" data-search-scope>
-    <h2 id="traits-h">Traits &amp; Rolls</h2>
-    <dl class="traits">
-      <div data-search-item><dt>Trait 1</dt><dd>Strong back +2</dd></div>
-      <div data-search-item><dt>Trait 2</dt><dd>Bold +1</dd></div>
-      <div data-search-item><dt>Trait 3</dt><dd>Steady hands +1</dd></div>
-      <div data-search-item><dt>Anything else</dt><dd>+0</dd></div>
-      <div data-search-item><dt>Rolls</dt><dd>d20 + one trait vs DC 10 / 13 / 16 / 18 (help = advantage)</dd></div>
-    </dl>
-  </section>
-
-  <section class="card-sec" id="gear" aria-labelledby="gear-h" data-search-scope>
-    <h2 id="gear-h">Gear &amp; Earned Items</h2>
-    <h3>Signature items</h3>
-    <p class="hint">Tick an item to mark it used, lost or frozen.</p>
-    <ul class="item-list">
-      <li data-search-item>
-        <label class="check"><input type="checkbox" class="gear-check" id="item-0" data-gear="0" data-gear-label="Weapon: a short iron pry bar"> <span><strong>Weapon:</strong> a short iron pry bar</span></label>
-      </li>
-      <li data-search-item>
-        <label class="check"><input type="checkbox" class="gear-check" id="item-1" data-gear="1" data-gear-label="Personal: a coil of hemp rope and a pair of heavy gloves"> <span><strong>Personal:</strong> a coil of hemp rope and a pair of heavy gloves</span></label>
-      </li>
+    <h3 class="sub" id="traits-h">Traits &amp; Rolls</h3>
+    <div class="trait-grid" role="list" aria-labelledby="traits-h">
+      <span class="chip" role="listitem">Strong back +2</span>
+      <span class="chip" role="listitem">Bold +1</span>
+      <span class="chip" role="listitem">Steady hands +1</span>
+      <span class="chip" role="listitem">Everything else +0</span>
+    </div>
+    <p class="roll-rule">Roll: d20 + one trait vs DC 10 / 13 / 16 / 18 (help = advantage).</p>
+    <h3 class="sub" id="gear-h">Gear &amp; Signature Items</h3>
+    <ul class="item-list" id="gearList" aria-labelledby="gear-h">
+      <li><span>A short iron pry bar</span><span class="tag">Weapon</span></li>
+      <li><span>A coil of hemp rope and a pair of heavy gloves</span><span class="tag">Personal</span></li>
     </ul>
-    <div data-search-item>
-      <h3>What your signature items do</h3>
-      <p>The pry bar levers a plinth, a panel, a cabinet or a jammed mechanism, and can strike, brace or jam a moving limb. His rope hauls a teammate clear, ties off a climber or lashes a panel.</p>
+    <p class="item-note"><strong>What your signature items do:</strong> The pry bar levers a plinth, a panel, a cabinet or a jammed mechanism, and can strike, brace or jam a moving limb. Your rope hauls a teammate clear, ties off a climber or lashes a panel.</p>
+    <div class="add-row">
+      <label for="newItem" class="sr-only">Add earned or carried item</label>
+      <input id="newItem" type="text" placeholder="Add earned or carried item..." autocomplete="off">
+      <button type="button" id="addItemBtn">Add</button>
     </div>
-    <div data-search-item style="margin-top:1rem">
-      <label class="field-label" for="earned">Earned this quest</label>
-      <input type="text" id="earned" autocomplete="off" placeholder="Filled in after the opening roll">
-    </div>
-  </section>
-
-  <section class="card-sec" id="goal" aria-labelledby="goal-h" data-search-scope>
-    <h2 id="goal-h">Goal &amp; First Move</h2>
-    <div data-search-item>
-      <h3>Goal</h3>
-      <p>Your salvage crew on the riverfront lost its boat to a bad debt, and a share of whatever this gauntlet pays out would buy it back; get through and carry out as much as you can lift.</p>
-    </div>
-    <div data-search-item>
-      <h3>First Move</h3>
-      <p>Look over the Armory of Antiquities and its swinging displays.</p>
-    </div>
-  </section>
-
-  <section class="card-sec" id="leads" aria-labelledby="leads-h" data-search-scope>
-    <h2 id="leads-h">Leads</h2>
-    <ul class="leads">
-      <li data-search-item>your salvage crew on the riverfront</li>
-      <li data-search-item>the Armory of Antiquities</li>
+    <h3 class="sub" id="leads-h">Leads</h3>
+    <ul class="clean" aria-labelledby="leads-h">
+      <li>your salvage crew on the riverfront</li>
+      <li>the Armory of Antiquities</li>
     </ul>
   </section>
-
-  <section class="card-sec" id="know" aria-labelledby="know-h" data-search-scope>
-    <h2 id="know-h">What You Know</h2>
-
-    <div data-search-item>
-      <h3>The Museum</h3>
-      <p>The Museum of Magnificent Oddities is a private museum in New Orleans, Louisiana, famous for its eccentric curator, Professor Alistair Quirk, who invites small crews to run his after-hours gauntlet in the sealed wing.</p>
-    </div>
-
-    <div class="cavern-map-block" id="map" tabindex="-1">
-      <h3 id="map-h">Museum Map</h3>
-      <p class="map-intro" data-search-item>The museum&#x27;s gauntlet wing opens from the Reception Lobby. Galleries you have not explored yet are fogged. When Thorn names a gallery you reach, tap its Reveal button.</p>
-      <ol class="cavern-map" aria-labelledby="map-h">
-        <li data-search-item data-room="reception-lobby">
-          <h4 class="room-name">Reception Lobby <span class="room-where">(entrance)</span></h4>
-          <p>The Reception Lobby holds the front desk and the Gilded Door into the Octagon Hall.</p>
-        </li>
-        <li data-search-item data-room="octagon-hall">
-          <h4 class="room-name">Octagon Hall <span class="room-where">(beyond the Gilded Door)</span></h4>
-          <p>From the Reception Lobby, the Gilded Door opens into the Octagon Hall, where a brass speaking tube carries the curator&#x27;s voice and a forfeit bell hangs by the door.</p>
-        </li>
-        <li data-search-item data-room="statues" data-deeper class="is-fogged">
-          <h4 class="room-name">Hall of Whispering Statues <span class="room-where">(north of the Octagon Hall)</span></h4>
-          <p class="fog-label">Unexplored area</p>
-          <button type="button" class="reveal-btn" data-reveal="statues">Reveal Hall of Whispering Statues</button>
-          <div class="room-detail" data-fog-detail tabindex="-1" hidden>
-            <p>From the Octagon, the Hall of Whispering Statues lies north, lined with life-sized statues of explorers.</p>
-          </div>
-        </li>
-        <li data-search-item data-room="mirrors" data-deeper class="is-fogged">
-          <h4 class="room-name">Maze of Shifting Mirrors <span class="room-where">(east of the Octagon Hall)</span></h4>
-          <p class="fog-label">Unexplored area</p>
-          <button type="button" class="reveal-btn" data-reveal="mirrors">Reveal Maze of Shifting Mirrors</button>
-          <div class="room-detail" data-fog-detail tabindex="-1" hidden>
-            <p>The Maze of Shifting Mirrors lies east.</p>
-          </div>
-        </li>
-        <li data-search-item data-room="armory" data-deeper class="is-fogged">
-          <h4 class="room-name">Armory of Antiquities <span class="room-where">(west of the Octagon Hall)</span></h4>
-          <p class="fog-label">Unexplored area</p>
-          <button type="button" class="reveal-btn" data-reveal="armory">Reveal Armory of Antiquities</button>
-          <div class="room-detail" data-fog-detail tabindex="-1" hidden>
-            <p>The Armory of Antiquities lies west, full of glass cases and old weapons.</p>
-          </div>
-        </li>
-        <li data-search-item data-room="vault" data-deeper class="is-fogged">
-          <h4 class="room-name">Curator&#x27;s Vault <span class="room-where">(south of the Octagon Hall)</span></h4>
-          <p class="fog-label">Unexplored area</p>
-          <button type="button" class="reveal-btn" data-reveal="vault">Reveal Curator&#x27;s Vault</button>
-          <div class="room-detail" data-fog-detail tabindex="-1" hidden>
-            <p>The Curator&#x27;s Vault lies south, a round locked chamber.</p>
-          </div>
-        </li>
-      </ol>
-      <div class="map-tools">
-        <button type="button" id="map-toggle-all" aria-pressed="false">Reveal all</button>
-      </div>
-      <p id="map-status" role="status" aria-live="polite" class="sr-only"></p>
-    </div>
-
-    <div data-search-item>
-      <h3>Seals &amp; Vault</h3>
-      <p>Each gallery is said to hold one seal, and the vault opens only when all three seals are brought to it.</p>
-    </div>
-
-    <div data-search-item>
-      <h3>The Lockdown</h3>
-      <p>The gauntlet ends at 9:00 p.m., when the wing locks down for the night; a crew that rings the forfeit bell may leave early but gives up everything it took. Finishers keep whatever they carry out.</p>
-    </div>
-
-    <div data-search-item>
-      <h3>About You</h3>
-      <p>You lift, haul and brace heavy things, and you can tell when a rope, bracket or case is about to give.</p>
-    </div>
+  <section aria-labelledby="story-heading">
+    <h2 id="story-heading">Your Hook &amp; What You Know</h2>
+    <h3 class="sub" style="margin-top:0">Your Hook</h3>
+    <p class="hook">You are a broad-shouldered diver who would rather force a way through than wait for one. You lift, haul and brace heavy things, and you can tell when a rope, bracket or case is about to give. Your salvage crew on the riverfront lost its boat to a bad debt, and a share of whatever this gauntlet pays out would buy it back; get through and carry out as much as you can lift. At 8:00 p.m., you are in the Reception Lobby of the Museum of Magnificent Oddities with the rest of the crew; your first move is to look over the Armory of Antiquities and its swinging displays.</p>
+    <h3 class="sub" id="know-h">What You Know</h3>
+    <ul class="clean" aria-labelledby="know-h">
+      <li><strong>The Museum:</strong> The Museum of Magnificent Oddities is a private museum in New Orleans, Louisiana, famous for its eccentric curator, Professor Alistair Quirk, who invites small crews to run his after-hours gauntlet in the sealed wing.</li>
+      <li><strong>Seals &amp; Vault:</strong> Each gallery is said to hold one seal, and the vault opens only when all three seals are brought to it.</li>
+      <li><strong>The Lockdown:</strong> The gauntlet ends at 9:00 p.m., when the wing locks down for the night; a crew that rings the forfeit bell may leave early but gives up everything it took. Finishers keep whatever they carry out.</li>
+    </ul>
   </section>
-
-  <section class="card-sec private" id="private" aria-labelledby="private-h" data-search-scope>
-    <div class="private-head">
-      <h2 id="private-h">Private Note</h2>
-      <button type="button" id="private-toggle" aria-expanded="true" aria-controls="private-body">Hide private note</button>
-    </div>
-    <div id="private-body" data-private-text>
-      <p class="tag">Keep to yourself until you choose to share</p>
-      <p data-search-item>You told your salvage crew you would bring back enough to buy the boat, and you have not told them how risky this job is.</p>
-    </div>
-  </section>
-
-  <section class="card-sec" id="backstory" aria-labelledby="backstory-h" data-search-scope>
-    <h2 id="backstory-h">Backstory &amp; Tonight</h2>
-    <div data-search-item>
-      <h3>Backstory</h3>
-      <p>A broad-shouldered diver who would rather force a way through than wait for one.</p>
-    </div>
-    <div data-search-item>
-      <h3>Tonight</h3>
-      <p>8:00 p.m., in the Reception Lobby of the Museum of Magnificent Oddities with the rest of the crew.</p>
-    </div>
-  </section>
-
-  <section class="card-sec" id="notes" aria-labelledby="notes-h" data-search-scope>
-    <h2 id="notes-h">My Notes</h2>
-    <div data-search-item>
-      <label class="field-label" for="my-notes">Session notes (saved on this device)</label>
-      <textarea id="my-notes"></textarea>
-    </div>
-    <div class="handoff">
-      <h3 id="handoff-h">Session Handoff</h3>
-      <p class="hint" id="handoff-hint">Copy a short plain-text summary of this card's current state (status, gear, earned item, revealed map rooms, notes) to paste into the game chat or keep for next time. Your private note is never included.</p>
-      <div class="tool-row">
-        <button type="button" id="copy-summary" aria-describedby="handoff-hint">Copy summary</button>
-        <button type="button" id="show-summary" aria-expanded="false" aria-controls="summary-preview">Show summary text</button>
-        <button type="button" id="reset">Reset card state</button>
-      </div>
-      <p id="copy-status" role="status" aria-live="polite" class="search-feedback copy-feedback"></p>
-      <div id="summary-preview" hidden>
-        <label class="field-label" for="summary-text">Summary text (select and copy)</label>
-        <textarea id="summary-text" readonly></textarea>
+  <details class="drawer" id="mapDrawer">
+    <summary id="mapSummary">Map (2 visible, 4 hidden)</summary>
+    <div class="drawer-body">
+      <p class="hint">The museum&#x27;s gauntlet wing opens from the Reception Lobby. Galleries you have not explored yet are fogged. When Thorn names a gallery you reach, tap its Reveal button.</p>
+      <ul class="rooms" aria-label="Museum Map">
+        <li class="room" data-room="reception-lobby">
+          <div class="room-head">
+            <div><strong class="room-name">Reception Lobby</strong><div class="room-where">entrance</div></div>
+          </div>
+          <div class="room-detail"><p>The Reception Lobby holds the front desk and the Gilded Door into the Octagon Hall.</p></div>
+        </li>
+        <li class="room" data-room="octagon-hall">
+          <div class="room-head">
+            <div><strong class="room-name">Octagon Hall</strong><div class="room-where">beyond the Gilded Door</div></div>
+          </div>
+          <div class="room-detail"><p>From the Reception Lobby, the Gilded Door opens into the Octagon Hall, where a brass speaking tube carries the curator&#x27;s voice and a forfeit bell hangs by the door.</p></div>
+        </li>
+        <li class="room is-fogged" data-room="statues">
+          <div class="room-head">
+            <div><strong class="room-name">Hall of Whispering Statues</strong><div class="room-where">north of the Octagon Hall</div></div>
+            <button type="button" class="reveal-btn" data-reveal="statues" aria-expanded="false" aria-label="Reveal Hall of Whispering Statues">Reveal</button>
+          </div>
+          <p class="fog-label hint" style="margin:6px 0 0">Unexplored. Reveal it when your party gets there.</p>
+          <div class="room-detail" hidden><p>From the Octagon, the Hall of Whispering Statues lies north, lined with life-sized statues of explorers.</p></div>
+        </li>
+        <li class="room is-fogged" data-room="mirrors">
+          <div class="room-head">
+            <div><strong class="room-name">Maze of Shifting Mirrors</strong><div class="room-where">east of the Octagon Hall</div></div>
+            <button type="button" class="reveal-btn" data-reveal="mirrors" aria-expanded="false" aria-label="Reveal Maze of Shifting Mirrors">Reveal</button>
+          </div>
+          <p class="fog-label hint" style="margin:6px 0 0">Unexplored. Reveal it when your party gets there.</p>
+          <div class="room-detail" hidden><p>The Maze of Shifting Mirrors lies east.</p></div>
+        </li>
+        <li class="room is-fogged" data-room="armory">
+          <div class="room-head">
+            <div><strong class="room-name">Armory of Antiquities</strong><div class="room-where">west of the Octagon Hall</div></div>
+            <button type="button" class="reveal-btn" data-reveal="armory" aria-expanded="false" aria-label="Reveal Armory of Antiquities">Reveal</button>
+          </div>
+          <p class="fog-label hint" style="margin:6px 0 0">Unexplored. Reveal it when your party gets there.</p>
+          <div class="room-detail" hidden><p>The Armory of Antiquities lies west, full of glass cases and old weapons.</p></div>
+        </li>
+        <li class="room is-fogged" data-room="vault">
+          <div class="room-head">
+            <div><strong class="room-name">Curator&#x27;s Vault</strong><div class="room-where">south of the Octagon Hall</div></div>
+            <button type="button" class="reveal-btn" data-reveal="vault" aria-expanded="false" aria-label="Reveal Curator&#x27;s Vault">Reveal</button>
+          </div>
+          <p class="fog-label hint" style="margin:6px 0 0">Unexplored. Reveal it when your party gets there.</p>
+          <div class="room-detail" hidden><p>The Curator&#x27;s Vault lies south, a round locked chamber.</p></div>
+        </li>
+      </ul>
+      <div class="actions">
+        <button type="button" id="revealAllBtn">Reveal all</button>
+        <button type="button" id="hideLaterBtn">Hide deeper galleries</button>
       </div>
     </div>
-  </section>
-
-  <p><a class="back-link" href="index.html">← All characters</a></p>
+  </details>
+  <details class="drawer" id="notesDrawer">
+    <summary>My Notes &amp; Handoff</summary>
+    <div class="drawer-body">
+      <div class="private-note">
+        <h3>Your Private Note</h3>
+        <p class="hint">Only you know this. Share it when, or whether, you choose.</p>
+        <p>You told your salvage crew you would bring back enough to buy the boat, and you have not told them how risky this job is.</p>
+      </div>
+      <label class="field-label" for="notesArea">My notes (saved on this device; included in Copy summary)</label>
+      <textarea id="notesArea" placeholder="Jot clues, names, or reminders here..."></textarea>
+      <p class="hint" id="handoff-hint" style="margin-top:8px">Copy summary copies your name, adventure, status, items and typed notes (never your character&#39;s private note).</p>
+      <div class="actions">
+        <button type="button" class="primary" id="copySummaryBtn" aria-describedby="handoff-hint">Copy summary</button>
+        <button type="button" id="resetBtn">Reset card</button>
+      </div>
+      <div id="summaryFallback" hidden>
+        <label class="field-label" for="summaryText">Summary text (select and copy)</label>
+        <textarea id="summaryText" readonly></textarea>
+      </div>
+    </div>
+  </details>
+  <p id="liveStatus" class="sr-status" role="status" aria-live="polite"></p>
+  <p class="topline"><a class="back-link" href="./index.html">&larr; All characters</a></p>
 </main>
-
-<footer class="card-foot">
-  <p>Hearth &amp; Hex · player card · The Quirk Gauntlet</p>
-</footer>
-</div>
+<footer><p>Hearth &amp; Hex &middot; player card &middot; The Quirk Gauntlet</p></footer>
 <script>
 
 (function () {
   "use strict";
-  var KEY = "hh_card_the-quirk-gauntlet_cyrus-bell_v1";
-  var CFG = {"scenario": "The Quirk Gauntlet", "name": "Cyrus Bell", "role": "Salvage diver and dock rigger", "tracker": true, "trackerLabel": "Renown", "trackerStart": "none yet", "statusStart": "Fine", "map": true, "deeper": ["statues", "mirrors", "armory", "vault"], "startRooms": ["Reception Lobby", "Octagon Hall"], "rooms": [{"id": "statues", "name": "Hall of Whispering Statues"}, {"id": "mirrors", "name": "Maze of Shifting Mirrors"}, {"id": "armory", "name": "Armory of Antiquities"}, {"id": "vault", "name": "Curator's Vault"}], "revealAllLabel": "Reveal all", "hideAllLabel": "Hide deeper galleries", "revealedAllMessage": "Revealed all museum galleries.", "hiddenMessage": "Deeper galleries hidden. Reception Lobby and Octagon Hall stay revealed.", "resetPrompt": "Reset this card? This clears your saved status, renown, item ticks, earned item and notes, and fogs the deeper rooms on the map again."};
+  var KEY = "hh_compact_the-quirk-gauntlet_cyrus-bell_v1";
+  var CFG = {"scenario": "The Quirk Gauntlet", "name": "Cyrus Bell", "statusStart": "Fine", "startItems": ["A short iron pry bar", "A coil of hemp rope and a pair of heavy gloves"], "map": true, "rooms": [{"id": "reception-lobby", "name": "Reception Lobby", "start": true}, {"id": "octagon-hall", "name": "Octagon Hall", "start": true}, {"id": "statues", "name": "Hall of Whispering Statues", "start": false}, {"id": "mirrors", "name": "Maze of Shifting Mirrors", "start": false}, {"id": "armory", "name": "Armory of Antiquities", "start": false}, {"id": "vault", "name": "Curator's Vault", "start": false}], "themeKey": "hh_compact_the-quirk-gauntlet_theme"};
+  var state = { status: CFG.statusStart, extraItems: [], revealed: [], notes: "", privateNote: "", theme: "light" };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") {
+      for (var k in state) { if (Object.prototype.hasOwnProperty.call(saved, k)) { state[k] = saved[k]; } }
+    } else {
+      var t = localStorage.getItem(CFG.themeKey);
+      if (t === "dark" || t === "light") { state.theme = t; }
+    }
+  } catch (e) { /* storage unavailable */ }
+  if (!Array.isArray(state.extraItems)) { state.extraItems = []; }
+  if (!Array.isArray(state.revealed)) { state.revealed = []; }
 
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      localStorage.setItem(CFG.themeKey, state.theme);
+    } catch (e) { /* storage unavailable */ }
   }
-  function save(state) {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
-  }
-  function clearSaved() {
-    try { localStorage.removeItem(KEY); } catch (e) { /* storage unavailable */ }
+  function announce(msg) {
+    var el = document.getElementById("liveStatus");
+    if (el) { el.textContent = msg; }
   }
 
-  var state = load();
-
-  /* Theme (shared by cards and landing page) */
-  var themeBtn = document.getElementById("theme-toggle");
-  function applyTheme(dark) {
+  /* Theme */
+  var themeBtn = document.getElementById("themeBtn");
+  function applyTheme() {
+    var dark = state.theme === "dark";
     if (dark) { document.documentElement.setAttribute("data-theme", "dark"); }
     else { document.documentElement.removeAttribute("data-theme"); }
-    if (themeBtn) { themeBtn.setAttribute("aria-pressed", dark ? "true" : "false"); }
+    themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
   }
-
-  applyTheme(state.theme === "dark");
   themeBtn.addEventListener("click", function () {
-    var dark = themeBtn.getAttribute("aria-pressed") !== "true";
-    applyTheme(dark);
-    state.theme = dark ? "dark" : "light";
-    save(state);
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme(); save();
   });
+  applyTheme();
 
-  /* Status & tracker */
-  var statusOut = document.getElementById("glance-status");
-  var trackerOut = document.getElementById("glance-tracker");
-  function setRadio(name, value) {
-    var list = document.querySelectorAll('input[name="' + name + '"]');
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].value === value) { list[i].checked = true; return true; }
-    }
-    return false;
+  /* Status */
+  var radios = document.querySelectorAll('input[name="status"]');
+  function applyStatus() {
+    var found = false;
+    Array.prototype.forEach.call(radios, function (r) { if (r.value === state.status) { found = true; } });
+    if (!found) { state.status = CFG.statusStart; }
+    Array.prototype.forEach.call(radios, function (r) { r.checked = (r.value === state.status); });
   }
-  function currentRadio(name) {
-    var el = document.querySelector('input[name="' + name + '"]:checked');
-    return el ? el.value : "";
-  }
-  if (state.status) { setRadio("status", state.status); }
-  if (CFG.tracker && state.tracker) { setRadio("tracker", state.tracker); }
-  function refreshMeters() {
-    statusOut.textContent = currentRadio("status");
-    if (trackerOut) { trackerOut.textContent = currentRadio("tracker"); }
-  }
-  refreshMeters();
-  var radios = document.querySelectorAll('input[name="status"], input[name="tracker"]');
-  for (var r = 0; r < radios.length; r++) {
-    radios[r].addEventListener("change", function () {
-      state.status = currentRadio("status");
-      if (CFG.tracker) { state.tracker = currentRadio("tracker"); }
-      refreshMeters();
-      save(state);
-    });
-  }
-
-  /* Gear checkboxes, earned item, notes */
-  var gear = Array.prototype.slice.call(document.querySelectorAll("input.gear-check"));
-  var earned = document.getElementById("earned");
-  var earnedOut = document.getElementById("glance-earned");
-  var notes = document.getElementById("my-notes");
-  if (!state.gear || typeof state.gear !== "object") { state.gear = {}; }
-
-  gear.forEach(function (cb) { cb.checked = !!state.gear[cb.getAttribute("data-gear")]; });
-  earned.value = state.earned || "";
-  notes.value = state.notes || "";
-  function refreshEarned() {
-    earnedOut.textContent = earned.value.trim() ? earned.value.trim() : "nothing yet";
-  }
-  refreshEarned();
-
-  gear.forEach(function (cb) {
-    cb.addEventListener("change", function () {
-      state.gear[cb.getAttribute("data-gear")] = cb.checked;
-      save(state);
+  Array.prototype.forEach.call(radios, function (r) {
+    r.addEventListener("change", function () {
+      if (r.checked) { state.status = r.value; save(); announce("Status: " + r.value + "."); }
     });
   });
-  earned.addEventListener("input", function () { state.earned = earned.value; refreshEarned(); save(state); });
-  notes.addEventListener("input", function () { state.notes = notes.value; save(state); });
+  applyStatus();
 
-  /* Private note toggle (starts open, like the printed card; remembered on this device) */
-  var pBtn = document.getElementById("private-toggle");
-  var pBody = document.getElementById("private-body");
-  function setPrivate(open) {
-    if (!pBtn) { return; }
-    pBody.hidden = !open;
-    pBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    pBtn.textContent = open ? "Hide private note" : "Show private note";
-  }
-  if (pBtn) {
-    setPrivate(state.privateOpen === undefined ? true : !!state.privateOpen);
-    pBtn.addEventListener("click", function () {
-      var open = pBtn.getAttribute("aria-expanded") !== "true";
-      setPrivate(open);
-      state.privateOpen = open;
-      save(state);
-      if (search.value) { applyFilter(); }
-    });
-  }
-
-  /* Search / filter */
-  var search = document.getElementById("card-search");
-  var clearBtn = document.getElementById("search-clear");
-  var status = document.getElementById("search-status");
-  var scopes = Array.prototype.slice.call(document.querySelectorAll("[data-search-scope]"));
-  var timer = null;
-  var lastAnnounced = "";
-
-  function norm(s) { return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
-
-  /* Text of an item, leaving out fogged room details and a hidden private note,
-     so search can never reveal hidden rooms or a note the player chose to hide. */
-  function searchableText(it) {
-    var clone = it.cloneNode(true);
-    var skip = clone.querySelectorAll("[data-fog-detail][hidden], [data-private-text][hidden]");
-    for (var i = 0; i < skip.length; i++) {
-      if (skip[i].parentNode) { skip[i].parentNode.removeChild(skip[i]); }
-    }
-    var inputs = clone.querySelectorAll("input[type=text], textarea");
-    var extra = "";
-    for (var j = 0; j < inputs.length; j++) { extra += " " + inputs[j].value; }
-    return clone.textContent + extra;
-  }
-  function privateHidden() { return !!(pBody && pBody.hidden); }
-
-  function applyFilter() {
-    var q = norm(search.value).replace(/[.,!?;:"'()\u2018\u2019\u201c\u201d\u00bf\u00a1]+/g, " ").replace(/\s+/g, " ").trim();
-    var terms = q ? q.split(" ") : [];
-    function matches(text) {
-      var t = norm(text);
-      for (var i = 0; i < terms.length; i++) { if (t.indexOf(terms[i]) === -1) { return false; } }
-      return true;
-    }
-    var shown = 0;
-    scopes.forEach(function (sec) {
-      var items = Array.prototype.slice.call(sec.querySelectorAll("[data-search-item]"));
-      if (!terms.length) {
-        sec.hidden = false;
-        items.forEach(function (it) { it.hidden = false; });
-        shown++;
-        return;
-      }
-      var isPrivate = sec.id === "private";
-      var heading = sec.querySelector("h2");
-      var headMatch = heading && matches(heading.textContent);
-      var any = false;
-      items.forEach(function (it) {
-        var ok;
-        if (isPrivate && privateHidden()) { ok = false; }
-        else { ok = headMatch || matches(searchableText(it)); }
-        it.hidden = !ok;
-        if (ok) { any = true; }
+  /* Gear: earned or carried items */
+  var gearList = document.getElementById("gearList");
+  function renderExtraItems() {
+    Array.prototype.forEach.call(gearList.querySelectorAll("li.extra"), function (n) { n.parentNode.removeChild(n); });
+    state.extraItems.forEach(function (item, idx) {
+      var li = document.createElement("li");
+      li.className = "extra";
+      var span = document.createElement("span");
+      span.textContent = item;
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "Added";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Remove";
+      btn.setAttribute("aria-label", "Remove " + item);
+      btn.addEventListener("click", function () {
+        state.extraItems.splice(idx, 1); save(); renderExtraItems();
+        announce("Removed " + item + ".");
+        var add = document.getElementById("newItem"); if (add) { add.focus(); }
       });
-      if (!items.length) { any = headMatch; }
-      sec.hidden = !any;
-      if (any) { shown++; }
+      var right = document.createElement("span");
+      right.appendChild(tag);
+      right.appendChild(document.createTextNode(" "));
+      right.appendChild(btn);
+      li.appendChild(span);
+      li.appendChild(right);
+      gearList.appendChild(li);
     });
-    return { q: q, shown: shown };
   }
+  var newItem = document.getElementById("newItem");
+  function addItem() {
+    var val = newItem.value.trim();
+    if (!val) { announce("Type an item name first."); newItem.focus(); return; }
+    state.extraItems.push(val);
+    newItem.value = "";
+    save(); renderExtraItems();
+    announce("Added " + val + ".");
+  }
+  document.getElementById("addItemBtn").addEventListener("click", addItem);
+  newItem.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); addItem(); } });
+  renderExtraItems();
 
-  function announce(msg) {
-    if (msg === lastAnnounced) { return; }
-    lastAnnounced = msg;
-    status.textContent = msg;
-  }
-
-  function runSearch(doAnnounce) {
-    var res = applyFilter();
-    if (!doAnnounce) { return; }
-    if (!res.q) { announce("All sections shown"); }
-    else if (res.shown === 0) { announce("No matches for " + search.value.trim()); }
-    else { announce("Showing " + res.shown + " matching " + (res.shown === 1 ? "section" : "sections")); }
-  }
-
-  search.addEventListener("input", function () {
-    applyFilter();
-    if (timer) { clearTimeout(timer); }
-    timer = setTimeout(function () { runSearch(true); }, 450);
-  });
-  function jumpToFirstMatch() {
-    var first = document.querySelector("main section[data-search-scope]:not([hidden])");
-    if (!first) { return; }
-    var h = first.querySelector("h2, h3");
-    var target = h || first;
-    if (!target.hasAttribute("tabindex")) { target.setAttribute("tabindex", "-1"); }
-    target.focus({ preventScroll: false });
-    first.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  function submitSearch() {
-    if (timer) { clearTimeout(timer); }
-    lastAnnounced = "";
-    runSearch(true);
-    if (search.value.trim()) { jumpToFirstMatch(); }
-  }
-  search.addEventListener("keydown", function (ev) {
-    if (ev.key === "Enter") {
-      ev.preventDefault();
-      submitSearch();
-    } else if (ev.key === "Escape" && search.value) {
-      ev.preventDefault();
-      clearSearch(false);
-    }
-  });
-  function clearSearch(focusIt) {
-    search.value = "";
-    if (timer) { clearTimeout(timer); }
-    runSearch(true);
-    if (focusIt) { search.focus(); }
-  }
-  var goBtn = document.getElementById("search-go");
-  if (goBtn) { goBtn.addEventListener("click", submitSearch); }
-  clearBtn.addEventListener("click", function () { clearSearch(true); });
-
-  /* Fog-of-war map */
-  var DEEPER = CFG.deeper || [];
-  var revealed = [];
-  var mapStatus = document.getElementById("map-status");
-  var mapAllBtn = document.getElementById("map-toggle-all");
-  function roomEl(id) { return document.querySelector('[data-room="' + id + '"]'); }
-  function roomName(id) { return roomEl(id).querySelector(".room-name").childNodes[0].nodeValue.trim(); }
-  function roomDetail(id) { return roomEl(id).querySelector("[data-fog-detail]").textContent.replace(/\s+/g, " ").trim(); }
-  function renderMap() {
-    if (!mapAllBtn) { return; }
-    DEEPER.forEach(function (id) {
-      var li = roomEl(id);
-      var open = revealed.indexOf(id) !== -1;
-      li.querySelector(".fog-label").hidden = open;
-      li.querySelector(".reveal-btn").hidden = open;
-      li.querySelector("[data-fog-detail]").hidden = !open;
+  /* Map fog of war */
+  var mapSummary = document.getElementById("mapSummary");
+  function renderRooms() {
+    if (!CFG.map) { return; }
+    var visible = 0;
+    CFG.rooms.forEach(function (room) {
+      var li = document.querySelector('[data-room="' + room.id + '"]');
+      if (!li) { return; }
+      var open = room.start || state.revealed.indexOf(room.id) !== -1;
+      if (open) { visible++; }
+      var detail = li.querySelector(".room-detail");
+      var fog = li.querySelector(".fog-label");
+      var btn = li.querySelector(".reveal-btn");
+      if (detail) { detail.hidden = !open; }
+      if (fog) { fog.hidden = open; }
+      if (btn) {
+        btn.textContent = open ? "Hide" : "Reveal";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-label", (open ? "Hide " : "Reveal ") + room.name);
+      }
       if (open) { li.classList.remove("is-fogged"); } else { li.classList.add("is-fogged"); }
     });
-    var all = DEEPER.length > 0 && revealed.length === DEEPER.length;
-    mapAllBtn.textContent = all ? CFG.hideAllLabel : CFG.revealAllLabel;
-    mapAllBtn.setAttribute("aria-pressed", all ? "true" : "false");
-  }
-  function saveMap() { state.revealed = revealed.slice(); save(state); }
-  function announceMap(msg) { mapStatus.textContent = ""; setTimeout(function () { mapStatus.textContent = msg; }, 60); }
-  function refreshFilterIfSearching() { if (search.value) { applyFilter(); } }
-  function resetMap() { revealed = []; renderMap(); }
-  if (mapAllBtn) {
-    if (state.revealed && state.revealed.length) {
-      for (var d = 0; d < state.revealed.length; d++) {
-        if (DEEPER.indexOf(state.revealed[d]) !== -1) { revealed.push(state.revealed[d]); }
-      }
+    if (mapSummary) {
+      mapSummary.textContent = "Map (" + visible + " visible, " + (CFG.rooms.length - visible) + " hidden)";
     }
-    renderMap();
-    var revealBtns = document.querySelectorAll(".reveal-btn");
-    for (var b = 0; b < revealBtns.length; b++) {
-      revealBtns[b].addEventListener("click", function () {
-        var id = this.getAttribute("data-reveal");
-        if (revealed.indexOf(id) === -1) { revealed.push(id); }
-        renderMap();
-        saveMap();
-        refreshFilterIfSearching();
-        var detail = roomEl(id).querySelector("[data-fog-detail]");
-        detail.focus();
-        announceMap("Revealed: " + roomName(id) + " \u2014 " + roomDetail(id));
+  }
+  if (CFG.map) {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal-btn"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-reveal");
+        var room = CFG.rooms.filter(function (r) { return r.id === id; })[0];
+        var idx = state.revealed.indexOf(id);
+        if (idx === -1) { state.revealed.push(id); announce("Revealed " + room.name + "."); }
+        else { state.revealed.splice(idx, 1); announce("Hid " + room.name + "."); }
+        save(); renderRooms();
+      });
+    });
+    var allBtn = document.getElementById("revealAllBtn");
+    var hideBtn = document.getElementById("hideLaterBtn");
+    if (allBtn) {
+      allBtn.addEventListener("click", function () {
+        state.revealed = CFG.rooms.filter(function (r) { return !r.start; }).map(function (r) { return r.id; });
+        save(); renderRooms(); announce("Revealed all places on the map.");
       });
     }
-    mapAllBtn.addEventListener("click", function () {
-      var all = revealed.length === DEEPER.length;
-      if (all) {
-        revealed = [];
-        renderMap(); saveMap(); refreshFilterIfSearching();
-        announceMap(CFG.hiddenMessage);
-      } else {
-        revealed = DEEPER.slice();
-        renderMap(); saveMap(); refreshFilterIfSearching();
-        announceMap(CFG.revealedAllMessage);
-      }
-      mapAllBtn.focus();
-    });
+    if (hideBtn) {
+      hideBtn.addEventListener("click", function () {
+        state.revealed = []; save(); renderRooms(); announce("Later places hidden again.");
+      });
+    }
+    renderRooms();
   }
 
-  /* Session handoff: Copy summary */
-  function buildSummary() {
-    var lines = [];
-    lines.push(CFG.scenario + " \u2014 " + CFG.name + (CFG.role ? " (" + CFG.role + ")" : ""));
-    lines.push("Status: " + currentRadio("status"));
-    if (CFG.tracker) { lines.push(CFG.trackerLabel + ": " + currentRadio("tracker")); }
-    var kept = [], used = [];
-    gear.forEach(function (cb) {
-      var label = cb.getAttribute("data-gear-label");
-      (cb.checked ? used : kept).push(label);
-    });
-    if (gear.length) {
-      lines.push("Gear still carried: " + (kept.length ? kept.join("; ") : "none"));
-      lines.push("Gear ticked as used, lost or frozen: " + (used.length ? used.join("; ") : "none"));
-    }
-    if (earned.value.trim()) { lines.push("Earned this quest: " + earned.value.trim()); }
-    if (CFG.map) {
-      var names = CFG.startRooms.slice();
-      CFG.rooms.forEach(function (rm) { if (revealed.indexOf(rm.id) !== -1) { names.push(rm.name); } });
-      lines.push("Map rooms revealed: " + names.join("; ") + " (" + revealed.length + " of " + DEEPER.length + " deeper rooms)");
-    }
-    if (notes.value.trim()) { lines.push("My notes: " + notes.value.trim()); }
+  /* Notes */
+  var notesArea = document.getElementById("notesArea");
+  notesArea.value = state.notes || "";
+  notesArea.addEventListener("input", function () { state.notes = notesArea.value; save(); });
+  var privateArea = document.getElementById("privateNoteArea");
+  if (privateArea) {
+    privateArea.value = state.privateNote || "";
+    privateArea.addEventListener("input", function () { state.privateNote = privateArea.value; save(); });
+  }
+
+  /* Copy summary: name, adventure, status, items, and player's typed notes (never the character's private note). */
+  function summaryText() {
+    var items = CFG.startItems.concat(state.extraItems);
+    var lines = [
+      CFG.name + " (" + CFG.scenario + ")",
+      "Status: " + state.status,
+      "Items: " + (items.length ? items.join(", ") : "none")
+    ];
+    var typed = (state.notes || "").trim();
+    if (typed) { lines.push("Notes: " + typed); }
     return lines.join("\n");
   }
-
-  var copyBtn = document.getElementById("copy-summary");
-  var copyStatus = document.getElementById("copy-status");
-  var previewWrap = document.getElementById("summary-preview");
-  var previewText = document.getElementById("summary-text");
-  var showBtn = document.getElementById("show-summary");
-
-  function sayCopy(msg) {
-    copyStatus.textContent = "";
-    setTimeout(function () { copyStatus.textContent = msg; }, 60);
-  }
-  function showPreview(text, select) {
-    previewWrap.hidden = false;
-    previewText.value = text;
-    showBtn.setAttribute("aria-expanded", "true");
-    if (select) {
-      previewText.focus();
-      previewText.select();
-      try { previewText.setSelectionRange(0, text.length); } catch (err) { /* older browsers */ }
-    }
-  }
   function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
+    var box = document.getElementById("summaryFallback");
+    var ta = document.getElementById("summaryText");
+    box.hidden = false;
     ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.setAttribute("aria-hidden", "true");
-    ta.style.position = "fixed";
-    ta.style.top = "0";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
+    ta.focus(); ta.select();
     var ok = false;
-    try {
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      ok = document.execCommand("copy");
-    } catch (err) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    announce(ok ? "Summary copied (character private note not included)." : "Summary ready below. Select the text and copy it (character private note not included).");
   }
-  function copied() {
-    sayCopy("Summary copied to clipboard.");
-    previewWrap.hidden = true;
-    showBtn.setAttribute("aria-expanded", "false");
-    copyBtn.focus();
-  }
-  function notCopied(text) {
-    showPreview(text, true);
-    sayCopy("Could not copy automatically. Your summary is shown below and selected; copy it from there.");
-  }
-  copyBtn.addEventListener("click", function () {
-    var text = buildSummary();
-    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
-      try {
-        navigator.clipboard.writeText(text).then(copied, function () {
-          if (fallbackCopy(text)) { copied(); } else { notCopied(text); }
-        });
-        return;
-      } catch (err) { /* fall through */ }
-    }
-    if (fallbackCopy(text)) { copied(); } else { notCopied(text); }
-  });
-  showBtn.addEventListener("click", function () {
-    if (previewWrap.hidden) {
-      showPreview(buildSummary(), false);
-      sayCopy("Summary shown below.");
+  document.getElementById("copySummaryBtn").addEventListener("click", function () {
+    var text = summaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        announce("Summary copied (character private note not included).");
+      }, function () { fallbackCopy(text); });
     } else {
-      previewWrap.hidden = true;
-      this.setAttribute("aria-expanded", "false");
+      fallbackCopy(text);
     }
   });
 
   /* Reset */
-  document.getElementById("reset").addEventListener("click", function () {
-    if (!window.confirm(CFG.resetPrompt)) { return; }
-    clearSaved();
-    state = { gear: {} };
-    setRadio("status", CFG.statusStart);
-    if (CFG.tracker) { setRadio("tracker", CFG.trackerStart); }
-    refreshMeters();
-    gear.forEach(function (cb) { cb.checked = false; });
-    earned.value = "";
-    refreshEarned();
-    notes.value = "";
-    applyTheme(false);
-    setPrivate(true);
-    resetMap();
-    previewWrap.hidden = true;
-    showBtn.setAttribute("aria-expanded", "false");
-    if (search.value) { clearSearch(false); }
-    announce("Card reset");
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!window.confirm("Reset this card? This clears your saved status, added items, map reveals and notes.")) { return; }
+    var keepTheme = state.theme;
+    state = { status: CFG.statusStart, extraItems: [], revealed: [], notes: "", privateNote: "", theme: keepTheme };
+    try { localStorage.removeItem(KEY); } catch (e) { /* storage unavailable */ }
+    save();
+    applyStatus();
+    notesArea.value = "";
+    if (privateArea) { privateArea.value = ""; }
+    var fb = document.getElementById("summaryFallback"); if (fb) { fb.hidden = true; }
+    renderExtraItems(); renderRooms();
+    announce("Card reset.");
   });
 })();
 
