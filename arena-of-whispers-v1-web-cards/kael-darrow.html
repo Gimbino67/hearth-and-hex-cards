@@ -219,9 +219,9 @@
         <p class="hint">Only you know this. Share it when, or whether, you choose.</p>
         <p>You once worked one job alongside Vex; you know she never splits a prize evenly when she holds the higher ground, and she hates fighting on two fronts.</p>
       </div>
-      <label class="field-label" for="notesArea">My notes (saved on this device; never included in Copy summary)</label>
+      <label class="field-label" for="notesArea">My notes (saved on this device; included in Copy summary)</label>
       <textarea id="notesArea" placeholder="Jot clues, names, or reminders here..."></textarea>
-      <p class="hint" id="handoff-hint" style="margin-top:8px">Copy summary copies your name, adventure, status and items only, so your notes stay private.</p>
+      <p class="hint" id="handoff-hint" style="margin-top:8px">Copy summary copies your name, adventure, status, items and typed notes (never your character&#39;s private note).</p>
       <div class="actions">
         <button type="button" class="primary" id="copySummaryBtn" aria-describedby="handoff-hint">Copy summary</button>
         <button type="button" id="resetBtn">Reset card</button>
@@ -240,8 +240,8 @@
 
 (function () {
   "use strict";
-  var KEY = "hh_compact_arena-of-whispers-v1_kael-darrow_v1";
-  var CFG = {"scenario": "Beneath the Arena of Whispers", "name": "Kael Darrow", "statusStart": "Fine", "startItems": ["A curved belt-knife and two weighted throwing daggers", "A flint tinderbox and a lucky silver coin"], "map": true, "rooms": [{"id": "entry-shafts", "name": "Entry Shafts", "start": true}, {"id": "whispering-galleries", "name": "Whispering Galleries", "start": true}, {"id": "lower-crossing", "name": "Lower Crossing (Episode 1 — Reveal on arrival)", "start": false}, {"id": "collapsed-wing", "name": "Collapsed Lower Wing (Episode 2 — Reveal on arrival)", "start": false}, {"id": "deepest-spiral", "name": "Deepest Spiral & Chamber (Episode 3 — Reveal on arrival)", "start": false}], "themeKey": "hh_compact_arena-of-whispers-v1_theme"};
+  var KEY = "hh_compact_beneath-the-arena-of-whispers_kael-darrow_v1";
+  var CFG = {"scenario": "Beneath the Arena of Whispers", "name": "Kael Darrow", "statusStart": "Fine", "startItems": ["A curved belt-knife and two weighted throwing daggers", "A flint tinderbox and a lucky silver coin"], "map": true, "rooms": [{"id": "entry-shafts", "name": "Entry Shafts", "start": true}, {"id": "whispering-galleries", "name": "Whispering Galleries", "start": true}, {"id": "lower-crossing", "name": "Lower Crossing (Episode 1 — Reveal on arrival)", "start": false}, {"id": "collapsed-wing", "name": "Collapsed Lower Wing (Episode 2 — Reveal on arrival)", "start": false}, {"id": "deepest-spiral", "name": "Deepest Spiral & Chamber (Episode 3 — Reveal on arrival)", "start": false}], "themeKey": "hh_compact_beneath-the-arena-of-whispers_theme"};
   var state = { status: CFG.statusStart, extraItems: [], revealed: [], notes: "", privateNote: "", theme: "light" };
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -402,14 +402,17 @@
     privateArea.addEventListener("input", function () { state.privateNote = privateArea.value; save(); });
   }
 
-  /* Copy summary: name, adventure, status and items only. Notes are never included. */
+  /* Copy summary: name, adventure, status, items, and player's typed notes (never the character's private note). */
   function summaryText() {
     var items = CFG.startItems.concat(state.extraItems);
-    return [
+    var lines = [
       CFG.name + " (" + CFG.scenario + ")",
       "Status: " + state.status,
       "Items: " + (items.length ? items.join(", ") : "none")
-    ].join("\n");
+    ];
+    var typed = (state.notes || "").trim();
+    if (typed) { lines.push("Notes: " + typed); }
+    return lines.join("\n");
   }
   function fallbackCopy(text) {
     var box = document.getElementById("summaryFallback");
@@ -419,13 +422,13 @@
     ta.focus(); ta.select();
     var ok = false;
     try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    announce(ok ? "Summary copied. Your notes were not included." : "Summary ready below. Select the text and copy it. Your notes were not included.");
+    announce(ok ? "Summary copied (character private note not included)." : "Summary ready below. Select the text and copy it (character private note not included).");
   }
   document.getElementById("copySummaryBtn").addEventListener("click", function () {
     var text = summaryText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        announce("Summary copied: name, adventure, status and items. Your notes were not included.");
+        announce("Summary copied (character private note not included).");
       }, function () { fallbackCopy(text); });
     } else {
       fallbackCopy(text);

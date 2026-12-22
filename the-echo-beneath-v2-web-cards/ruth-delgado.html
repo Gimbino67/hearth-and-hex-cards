@@ -237,9 +237,9 @@
         <p class="hint">Only you know this. Share it when, or whether, you choose.</p>
         <p>At 8:35 p.m. you ran the bore past its safety stop, felt it break through something solid below, and logged the shock as a natural fracture.</p>
       </div>
-      <label class="field-label" for="notesArea">My notes (saved on this device; never included in Copy summary)</label>
+      <label class="field-label" for="notesArea">My notes (saved on this device; included in Copy summary)</label>
       <textarea id="notesArea" placeholder="Jot clues, names, or reminders here..."></textarea>
-      <p class="hint" id="handoff-hint" style="margin-top:8px">Copy summary copies your name, adventure, status and items only, so your notes stay private.</p>
+      <p class="hint" id="handoff-hint" style="margin-top:8px">Copy summary copies your name, adventure, status, items and typed notes (never your character&#39;s private note).</p>
       <div class="actions">
         <button type="button" class="primary" id="copySummaryBtn" aria-describedby="handoff-hint">Copy summary</button>
         <button type="button" id="resetBtn">Reset card</button>
@@ -258,8 +258,8 @@
 
 (function () {
   "use strict";
-  var KEY = "hh_compact_the-echo-beneath-v2_ruth-delgado_v1";
-  var CFG = {"scenario": "The Echo Beneath", "name": "Ruth Delgado", "statusStart": "Fine", "startItems": ["A heavy pipe wrench", "Your bore log and a coil of climbing cord"], "map": true, "rooms": [{"id": "entry-shelf", "name": "Entry Shelf", "start": true}, {"id": "first-archway", "name": "First Basalt Archway", "start": true}, {"id": "survey-gallery", "name": "Survey Gallery", "start": false}, {"id": "five-sided-hall", "name": "Five-Sided Hall", "start": false}, {"id": "hall-of-names", "name": "Hall of Names", "start": false}, {"id": "inner-passage", "name": "Inner Passage", "start": false}, {"id": "core-archive", "name": "Core Archive", "start": false}], "themeKey": "hh_compact_the-echo-beneath-v2_theme"};
+  var KEY = "hh_compact_the-echo-beneath_ruth-delgado_v1";
+  var CFG = {"scenario": "The Echo Beneath", "name": "Ruth Delgado", "statusStart": "Fine", "startItems": ["A heavy pipe wrench", "Your bore log and a coil of climbing cord"], "map": true, "rooms": [{"id": "entry-shelf", "name": "Entry Shelf", "start": true}, {"id": "first-archway", "name": "First Basalt Archway", "start": true}, {"id": "survey-gallery", "name": "Survey Gallery", "start": false}, {"id": "five-sided-hall", "name": "Five-Sided Hall", "start": false}, {"id": "hall-of-names", "name": "Hall of Names", "start": false}, {"id": "inner-passage", "name": "Inner Passage", "start": false}, {"id": "core-archive", "name": "Core Archive", "start": false}], "themeKey": "hh_compact_the-echo-beneath_theme"};
   var state = { status: CFG.statusStart, extraItems: [], revealed: [], notes: "", privateNote: "", theme: "light" };
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -420,14 +420,17 @@
     privateArea.addEventListener("input", function () { state.privateNote = privateArea.value; save(); });
   }
 
-  /* Copy summary: name, adventure, status and items only. Notes are never included. */
+  /* Copy summary: name, adventure, status, items, and player's typed notes (never the character's private note). */
   function summaryText() {
     var items = CFG.startItems.concat(state.extraItems);
-    return [
+    var lines = [
       CFG.name + " (" + CFG.scenario + ")",
       "Status: " + state.status,
       "Items: " + (items.length ? items.join(", ") : "none")
-    ].join("\n");
+    ];
+    var typed = (state.notes || "").trim();
+    if (typed) { lines.push("Notes: " + typed); }
+    return lines.join("\n");
   }
   function fallbackCopy(text) {
     var box = document.getElementById("summaryFallback");
@@ -437,13 +440,13 @@
     ta.focus(); ta.select();
     var ok = false;
     try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    announce(ok ? "Summary copied. Your notes were not included." : "Summary ready below. Select the text and copy it. Your notes were not included.");
+    announce(ok ? "Summary copied (character private note not included)." : "Summary ready below. Select the text and copy it (character private note not included).");
   }
   document.getElementById("copySummaryBtn").addEventListener("click", function () {
     var text = summaryText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        announce("Summary copied: name, adventure, status and items. Your notes were not included.");
+        announce("Summary copied (character private note not included).");
       }, function () { fallbackCopy(text); });
     } else {
       fallbackCopy(text);
