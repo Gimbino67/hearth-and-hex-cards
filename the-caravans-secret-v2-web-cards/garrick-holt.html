@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Garrick Holt — The Caravan&#x27;s Secret | Hearth &amp; Hex</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --ink: #1b1a18; --muted: #554f46; --border: #cfc7b8;
+    --accent: #1d4e89; --accent-ink: #ffffff; --chip-bg: #eef3f9; --chip-ink: #163b66; --focus: #b35c00;
+    --private-bg: #fbf4e6; --private-border: #b98a3c;
+  }
+  [data-theme="dark"] {
+    --bg: #141413; --card: #1f1e1c; --ink: #f2efe9; --muted: #bdb5a9; --border: #4a453d;
+    --accent: #7fb2ff; --accent-ink: #0f1722; --chip-bg: #233042; --chip-ink: #d9e8ff; --focus: #ffb347;
+    --private-bg: #2a2418; --private-border: #c79a4a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px; line-height: 1.5;
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; background: var(--accent); color: var(--accent-ink);
+    padding: 10px 12px; border-radius: 6px; text-decoration: none; min-height: 44px;
+  }
+  .skip-link:focus { left: 16px; z-index: 100; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 1.7rem; line-height: 1.2; }
+  .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 0.98rem; }
+  .back-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 0.95rem; }
+  .topline { margin: 0 0 10px; }
+  button {
+    font: inherit; cursor: pointer; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--card); color: var(--ink); padding: 9px 13px; min-height: 44px; min-width: 44px;
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 2px;
+  }
+  section, details.drawer { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  h2 { margin: 0 0 10px; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  h3.sub { margin: 14px 0 6px; font-size: 1rem; }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 700; margin-bottom: 8px; font-size: 0.98rem; padding: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; min-height: 44px;
+    border: 1px solid var(--border); border-radius: 999px; cursor: pointer; background: var(--bg);
+  }
+  .pill:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .pill input { margin: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+  .pill:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .trait-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .chip { background: var(--chip-bg); color: var(--chip-ink); padding: 6px 11px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; }
+  .roll-rule { margin: 0 0 14px; font-size: 0.95rem; color: var(--muted); }
+  .item-list { list-style: none; padding: 0; margin: 4px 0 10px; }
+  .item-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .item-list li:last-child { border-bottom: 0; }
+  .tag { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+  .item-note { margin: 4px 0 8px; font-size: 0.95rem; color: var(--muted); }
+  .add-row { display: flex; gap: 8px; margin-top: 8px; }
+  .add-row input, input[type="text"] {
+    flex: 1; min-width: 0; padding: 9px 11px; font-size: 1rem; min-height: 44px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink);
+  }
+  ul.clean { margin: 6px 0 0; padding-left: 20px; }
+  ul.clean li { margin-bottom: 6px; }
+  details.drawer summary {
+    cursor: pointer; font-weight: 700; font-size: 1.05rem; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; min-height: 44px;
+  }
+  details.drawer summary::-webkit-details-marker { display: none; }
+  details.drawer summary::after { content: "\25B8"; font-size: 1.1rem; color: var(--muted); }
+  details.drawer[open] summary::after { content: "\25BE"; }
+  .drawer-body { margin-top: 8px; }
+  .hint { margin: 0 0 10px; color: var(--muted); font-size: 0.93rem; }
+  .room { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: var(--bg); }
+  .room-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .room-where { font-size: 0.9rem; color: var(--muted); }
+  .room p { margin: 8px 0 0; }
+  .room.is-fogged .room-name { color: var(--muted); }
+  .rooms { list-style: none; padding: 0; margin: 0; }
+  textarea {
+    width: 100%; min-height: 110px; padding: 10px; font: inherit;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink);
+  }
+  label.field-label { display: block; font-weight: 600; margin: 8px 0 6px; }
+  .private-note { background: var(--private-bg); border: 1px solid var(--private-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+  .private-note h3 { margin: 0 0 4px; font-size: 1rem; }
+  .private-note p { margin: 4px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .sr-status { font-size: 0.92rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .char-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .char-card { border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+  .char-card a { display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 10px 14px; color: var(--ink); text-decoration: none; border-radius: 10px; }
+  .char-card a:hover .char-name, .char-card a:focus-visible .char-name { text-decoration: underline; }
+  .char-name { font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+  .char-role { color: var(--muted); font-size: 0.95rem; }
+  footer { max-width: 680px; margin: 8px auto 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+  @media (max-width: 380px) { body { padding: 10px; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-card">Skip to character card</a>
+<main id="main-card">
+  <header>
+    <div>
+      <h1>Garrick Holt</h1>
+      <p class="subtitle">Retired border tracker (he/him) · The Caravan&#x27;s Secret</p>
+    </div>
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+  </header>
+  <p class="topline"><a class="back-link" href="./index.html">&larr; All characters</a></p>
+  <section aria-labelledby="play-heading">
+    <h2 id="play-heading">Play</h2>
+    <fieldset>
+      <legend>Status</legend>
+      <div class="pills" role="radiogroup" aria-label="Character status">
+        <label class="pill"><input type="radio" name="status" value="Fine" checked> Fine</label>
+        <label class="pill"><input type="radio" name="status" value="Winded"> Winded</label>
+        <label class="pill"><input type="radio" name="status" value="Hurt"> Hurt</label>
+        <label class="pill"><input type="radio" name="status" value="Knocked down"> Knocked down</label>
+      </div>
+    </fieldset>
+    <h3 class="sub" id="traits-h">Traits &amp; Rolls</h3>
+    <div class="trait-grid" role="list" aria-labelledby="traits-h">
+      <span class="chip" role="listitem">Tracking +2</span>
+      <span class="chip" role="listitem">Observant +1</span>
+      <span class="chip" role="listitem">Steady +1</span>
+      <span class="chip" role="listitem">Everything else +0</span>
+    </div>
+    <p class="roll-rule">Roll: d20 + one trait vs DC 10 / 13 / 16 / 18 (help = advantage).</p>
+    <h3 class="sub" id="gear-h">Gear &amp; Signature Items</h3>
+    <ul class="item-list" id="gearList" aria-labelledby="gear-h">
+      <li><span>A heavy walking staff</span><span class="tag">Weapon</span></li>
+      <li><span>A silver-lined border compass</span><span class="tag">Personal</span></li>
+    </ul>
+    <div class="add-row">
+      <label for="newItem" class="sr-only">Add earned or carried item</label>
+      <input id="newItem" type="text" placeholder="Add earned or carried item..." autocomplete="off">
+      <button type="button" id="addItemBtn">Add</button>
+    </div>
+    <h3 class="sub" id="leads-h">Leads</h3>
+    <ul class="clean" aria-labelledby="leads-h">
+      <li>Orrin, the ward-keeper</li>
+      <li>South Road &amp; Ward Line</li>
+      <li>North Ridge &amp; Creek</li>
+    </ul>
+  </section>
+  <section aria-labelledby="story-heading">
+    <h2 id="story-heading">Your Hook &amp; What You Know</h2>
+    <h3 class="sub" style="margin-top:0">Your Hook</h3>
+    <p class="hook">You spent twenty years tracking raiders along the southern marches before retiring to the border towns. You saw iron-collared hounds running ahead of the mounted company on the Old Salt Road and recognized trained anti-magic gear. You know what trained hunters do to a soft camp; keep the Moonweavers alive and get Lirael safely past the road. At 9:00 p.m., arriving at South Road &amp; Ward Line ahead of the Hunters to read the ground and the perimeter.</p>
+    <h3 class="sub" id="know-h">What You Know</h3>
+    <ul class="clean" aria-labelledby="know-h">
+      <li><strong>Setting &amp; Clock:</strong> It is 9:00 p.m. along the Old Salt Road, where the Moonweavers—nomadic mystics and ward-keepers—are camped in a clearing.</li>
+      <li><strong>Your Errand:</strong> Chancellor Harlen, King Aldric&#x27;s steward, sent you with a sealed sanctum pass bearing the King&#x27;s curse-cracked wax seal. Six months ago a curse struck the King; unless Princess Lirael reaches the sanctum to heal him or formally renounce the throne before the season turns, civil war follows. Elite Hunters are closing behind you, and the caravan&#x27;s horse-handler Lark is Lirael.</li>
+    </ul>
+  </section>
+  <details class="drawer" id="mapDrawer">
+    <summary id="mapSummary">Map (2 visible, 3 hidden)</summary>
+    <div class="drawer-body">
+      <p class="hint">The Moonweavers&#x27; camp lies in a wooded clearing along the Old Salt Road. Adjacent places are two minutes apart on foot. Places you have not reached yet are fogged. When Thorn names a place you enter, tap its Reveal button.</p>
+      <ul class="rooms" aria-label="Moonweaver Camp Map">
+        <li class="room" data-room="south-road-ward-line">
+          <div class="room-head">
+            <div><strong class="room-name">South Road &amp; Ward Line</strong><div class="room-where">south side, road entry</div></div>
+          </div>
+          <div class="room-detail"><p>Ash posts strung with silver-thread ward knots mark the camp&#x27;s southern edge where the Old Salt Road meets the dark pines.</p></div>
+        </li>
+        <li class="room" data-room="hearth-circle">
+          <div class="room-head">
+            <div><strong class="room-name">Hearth Circle</strong><div class="room-where">center, north of South Road &amp; Ward Line</div></div>
+          </div>
+          <div class="room-detail"><p>The central firepit ringed by painted wagons, woven rugs and drying herb bundles, where Elder Veyra holds council.</p></div>
+        </li>
+        <li class="room is-fogged" data-room="paddock-wagon-yard">
+          <div class="room-head">
+            <div><strong class="room-name">Paddock &amp; Wagon Yard</strong><div class="room-where">west of Hearth Circle</div></div>
+            <button type="button" class="reveal-btn" data-reveal="paddock-wagon-yard" aria-expanded="false" aria-label="Reveal Paddock &amp; Wagon Yard">Reveal</button>
+          </div>
+          <p class="fog-label hint" style="margin:6px 0 0">Unexplored. Reveal it when your party gets there.</p>
+          <div class="room-detail" hidden><p>A rope-fenced clearing holding the caravan&#x27;s horses, mules and hitched supply wagons, where Sella and Lark tend the herd.</p></div>
+        </li>
+        <li class="room is-fogged" data-room="veyras-wagon">
+          <div class="room-head">
+            <div><strong class="room-name">Elder Veyra&#x27;s Wagon</strong><div class="room-where">north of Hearth Circle</div></div>
+            <button type="button" class="reveal-btn" data-reveal="veyras-wagon" aria-expanded="false" aria-label="Reveal Elder Veyra&#x27;s Wagon">Reveal</button>
+          </div>
+          <p class="fog-label hint" style="margin:6px 0 0">Unexplored. Reveal it when your party gets there.</p>
+          <div class="room-detail" hidden><p>A carved timber wagon draped in moon-cloth, holding ward-scrolls, herb jars and a locked silver charm box.</p></div>
+        </li>
+        <li class="room is-fogged" data-room="north-ridge-creek">
+          <div class="room-head">
+            <div><strong class="room-name">North Ridge &amp; Creek</strong><div class="room-where">northeast of Hearth Circle</div></div>
+            <button type="button" class="reveal-btn" data-reveal="north-ridge-creek" aria-expanded="false" aria-label="Reveal North Ridge &amp; Creek">Reveal</button>
+          </div>
+          <p class="fog-label hint" style="margin:6px 0 0">Unexplored. Reveal it when your party gets there.</p>
+          <div class="room-detail" hidden><p>A rocky creek ford with cold running water and a narrow back trail climbing into the brush-covered hills.</p></div>
+        </li>
+      </ul>
+      <div class="actions">
+        <button type="button" id="revealAllBtn">Reveal all</button>
+        <button type="button" id="hideLaterBtn">Hide deeper places</button>
+      </div>
+    </div>
+  </details>
+  <details class="drawer" id="notesDrawer">
+    <summary>My Notes &amp; Handoff</summary>
+    <div class="drawer-body">
+      <div class="private-note">
+        <h3>Your Private Note</h3>
+        <p class="hint">Only you know this. Share it when, or whether, you choose.</p>
+        <p>Six months ago you scouted the border skirmish where King Aldric was cursed, and you remember the sharp green-resin smell of the rival queen&#x27;s border agents.</p>
+      </div>
+      <label class="field-label" for="notesArea">My notes (saved on this device; included in Copy summary)</label>
+      <textarea id="notesArea" placeholder="Jot clues, names, or reminders here..."></textarea>
+      <p class="hint" id="handoff-hint" style="margin-top:8px">Copy summary copies your name, adventure, status, items and typed notes (never your character&#39;s private note).</p>
+      <div class="actions">
+        <button type="button" class="primary" id="copySummaryBtn" aria-describedby="handoff-hint">Copy summary</button>
+        <button type="button" id="resetBtn">Reset card</button>
+      </div>
+      <div id="summaryFallback" hidden>
+        <label class="field-label" for="summaryText">Summary text (select and copy)</label>
+        <textarea id="summaryText" readonly></textarea>
+      </div>
+    </div>
+  </details>
+  <p id="liveStatus" class="sr-status" role="status" aria-live="polite"></p>
+  <p class="topline"><a class="back-link" href="./index.html">&larr; All characters</a></p>
+</main>
+<footer><p>Hearth &amp; Hex &middot; player card &middot; The Caravan&#x27;s Secret</p></footer>
+<script>
+
+(function () {
+  "use strict";
+  var KEY = "hh_compact_the-caravans-secret-v2_garrick-holt_v1";
+  var CFG = {"scenario": "The Caravan's Secret", "name": "Garrick Holt", "statusStart": "Fine", "startItems": ["A heavy walking staff", "A silver-lined border compass"], "map": true, "rooms": [{"id": "south-road-ward-line", "name": "South Road & Ward Line", "start": true}, {"id": "hearth-circle", "name": "Hearth Circle", "start": true}, {"id": "paddock-wagon-yard", "name": "Paddock & Wagon Yard", "start": false}, {"id": "veyras-wagon", "name": "Elder Veyra's Wagon", "start": false}, {"id": "north-ridge-creek", "name": "North Ridge & Creek", "start": false}], "themeKey": "hh_compact_the-caravans-secret-v2_theme"};
+  var state = { status: CFG.statusStart, extraItems: [], revealed: [], notes: "", privateNote: "", theme: "light" };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") {
+      for (var k in state) { if (Object.prototype.hasOwnProperty.call(saved, k)) { state[k] = saved[k]; } }
+    } else {
+      var t = localStorage.getItem(CFG.themeKey);
+      if (t === "dark" || t === "light") { state.theme = t; }
+    }
+  } catch (e) { /* storage unavailable */ }
+  if (!Array.isArray(state.extraItems)) { state.extraItems = []; }
+  if (!Array.isArray(state.revealed)) { state.revealed = []; }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      localStorage.setItem(CFG.themeKey, state.theme);
+    } catch (e) { /* storage unavailable */ }
+  }
+  function announce(msg) {
+    var el = document.getElementById("liveStatus");
+    if (el) { el.textContent = msg; }
+  }
+
+  /* Theme */
+  var themeBtn = document.getElementById("themeBtn");
+  function applyTheme() {
+    var dark = state.theme === "dark";
+    if (dark) { document.documentElement.setAttribute("data-theme", "dark"); }
+    else { document.documentElement.removeAttribute("data-theme"); }
+    themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+  themeBtn.addEventListener("click", function () {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme(); save();
+  });
+  applyTheme();
+
+  /* Status */
+  var radios = document.querySelectorAll('input[name="status"]');
+  function applyStatus() {
+    var found = false;
+    Array.prototype.forEach.call(radios, function (r) { if (r.value === state.status) { found = true; } });
+    if (!found) { state.status = CFG.statusStart; }
+    Array.prototype.forEach.call(radios, function (r) { r.checked = (r.value === state.status); });
+  }
+  Array.prototype.forEach.call(radios, function (r) {
+    r.addEventListener("change", function () {
+      if (r.checked) { state.status = r.value; save(); announce("Status: " + r.value + "."); }
+    });
+  });
+  applyStatus();
+
+  /* Gear: earned or carried items */
+  var gearList = document.getElementById("gearList");
+  function renderExtraItems() {
+    Array.prototype.forEach.call(gearList.querySelectorAll("li.extra"), function (n) { n.parentNode.removeChild(n); });
+    state.extraItems.forEach(function (item, idx) {
+      var li = document.createElement("li");
+      li.className = "extra";
+      var span = document.createElement("span");
+      span.textContent = item;
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "Added";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Remove";
+      btn.setAttribute("aria-label", "Remove " + item);
+      btn.addEventListener("click", function () {
+        state.extraItems.splice(idx, 1); save(); renderExtraItems();
+        announce("Removed " + item + ".");
+        var add = document.getElementById("newItem"); if (add) { add.focus(); }
+      });
+      var right = document.createElement("span");
+      right.appendChild(tag);
+      right.appendChild(document.createTextNode(" "));
+      right.appendChild(btn);
+      li.appendChild(span);
+      li.appendChild(right);
+      gearList.appendChild(li);
+    });
+  }
+  var newItem = document.getElementById("newItem");
+  function addItem() {
+    var val = newItem.value.trim();
+    if (!val) { announce("Type an item name first."); newItem.focus(); return; }
+    state.extraItems.push(val);
+    newItem.value = "";
+    save(); renderExtraItems();
+    announce("Added " + val + ".");
+  }
+  document.getElementById("addItemBtn").addEventListener("click", addItem);
+  newItem.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); addItem(); } });
+  renderExtraItems();
+
+  /* Map fog of war */
+  var mapSummary = document.getElementById("mapSummary");
+  function renderRooms() {
+    if (!CFG.map) { return; }
+    var visible = 0;
+    CFG.rooms.forEach(function (room) {
+      var li = document.querySelector('[data-room="' + room.id + '"]');
+      if (!li) { return; }
+      var open = room.start || state.revealed.indexOf(room.id) !== -1;
+      if (open) { visible++; }
+      var detail = li.querySelector(".room-detail");
+      var fog = li.querySelector(".fog-label");
+      var btn = li.querySelector(".reveal-btn");
+      if (detail) { detail.hidden = !open; }
+      if (fog) { fog.hidden = open; }
+      if (btn) {
+        btn.textContent = open ? "Hide" : "Reveal";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-label", (open ? "Hide " : "Reveal ") + room.name);
+      }
+      if (open) { li.classList.remove("is-fogged"); } else { li.classList.add("is-fogged"); }
+    });
+    if (mapSummary) {
+      mapSummary.textContent = "Map (" + visible + " visible, " + (CFG.rooms.length - visible) + " hidden)";
+    }
+  }
+  if (CFG.map) {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal-btn"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-reveal");
+        var room = CFG.rooms.filter(function (r) { return r.id === id; })[0];
+        var idx = state.revealed.indexOf(id);
+        if (idx === -1) { state.revealed.push(id); announce("Revealed " + room.name + "."); }
+        else { state.revealed.splice(idx, 1); announce("Hid " + room.name + "."); }
+        save(); renderRooms();
+      });
+    });
+    var allBtn = document.getElementById("revealAllBtn");
+    var hideBtn = document.getElementById("hideLaterBtn");
+    if (allBtn) {
+      allBtn.addEventListener("click", function () {
+        state.revealed = CFG.rooms.filter(function (r) { return !r.start; }).map(function (r) { return r.id; });
+        save(); renderRooms(); announce("Revealed all places on the map.");
+      });
+    }
+    if (hideBtn) {
+      hideBtn.addEventListener("click", function () {
+        state.revealed = []; save(); renderRooms(); announce("Later places hidden again.");
+      });
+    }
+    renderRooms();
+  }
+
+  /* Notes */
+  var notesArea = document.getElementById("notesArea");
+  notesArea.value = state.notes || "";
+  notesArea.addEventListener("input", function () { state.notes = notesArea.value; save(); });
+  var privateArea = document.getElementById("privateNoteArea");
+  if (privateArea) {
+    privateArea.value = state.privateNote || "";
+    privateArea.addEventListener("input", function () { state.privateNote = privateArea.value; save(); });
+  }
+
+  /* Copy summary: name, adventure, status, items, and player's typed notes (never the character's private note). */
+  function summaryText() {
+    var items = CFG.startItems.concat(state.extraItems);
+    var lines = [
+      CFG.name + " (" + CFG.scenario + ")",
+      "Status: " + state.status,
+      "Items: " + (items.length ? items.join(", ") : "none")
+    ];
+    var typed = (state.notes || "").trim();
+    if (typed) { lines.push("Notes: " + typed); }
+    return lines.join("\n");
+  }
+  function fallbackCopy(text) {
+    var box = document.getElementById("summaryFallback");
+    var ta = document.getElementById("summaryText");
+    box.hidden = false;
+    ta.value = text;
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    announce(ok ? "Summary copied (character private note not included)." : "Summary ready below. Select the text and copy it (character private note not included).");
+  }
+  document.getElementById("copySummaryBtn").addEventListener("click", function () {
+    var text = summaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        announce("Summary copied (character private note not included).");
+      }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  /* Reset */
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!window.confirm("Reset this card? This clears your saved status, added items, map reveals and notes.")) { return; }
+    var keepTheme = state.theme;
+    state = { status: CFG.statusStart, extraItems: [], revealed: [], notes: "", privateNote: "", theme: keepTheme };
+    try { localStorage.removeItem(KEY); } catch (e) { /* storage unavailable */ }
+    save();
+    applyStatus();
+    notesArea.value = "";
+    if (privateArea) { privateArea.value = ""; }
+    var fb = document.getElementById("summaryFallback"); if (fb) { fb.hidden = true; }
+    renderExtraItems(); renderRooms();
+    announce("Card reset.");
+  });
+})();
+
+</script>
+</body>
+</html>
